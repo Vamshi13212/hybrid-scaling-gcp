@@ -1,0 +1,6 @@
+#!/bin/bash
+
+echo "Deleting cloud VM..."
+
+gcloud compute instances delete auto-cloud-vm \
+    --zone=us-central1-a --quiet

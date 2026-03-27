@@ -1,0 +1,16 @@
+#!/bin/bash
+
+gcloud compute instances create auto-cloud-vm \
+    --zone=us-central1-a \
+    --machine-type=e2-medium \
+    --image-family=ubuntu-2204-lts \
+    --image-project=ubuntu-os-cloud \
+    --tags=http-server
+
+sleep 30
+
+gcloud compute ssh auto-cloud-vm --zone=us-central1-a --command="
+sudo apt update &&
+sudo apt install -y apache2 &&
+echo 'Cloud Scaling Triggered!' | sudo tee /var/www/html/index.html
+"
